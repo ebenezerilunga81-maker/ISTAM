@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTAM Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 min-h-screen font-sans">
+
+    <div class="flex min-h-screen">
+        <!-- BARRE LATÉRALE -->
+        <aside class="w-72 bg-indigo-950 text-white hidden md:flex flex-col shadow-2xl sticky top-0 h-screen">
+            <div class="p-8">
+                <div class="flex items-center gap-3 mb-10 border-b border-indigo-900 pb-6">
+                     <img src="istam.jpg" alt="Logo ISTAM" class="w-10 h-10 object-contain">
+                     <span class="font-black text-2xl tracking-tighter text-white uppercase">ISTAM</span>
+                    
+                </div>
+                
+                <nav class="space-y-2">
+                    <button onclick="showSection('horaires', this)" class="nav-btn w-full flex items-center gap-4 p-4 bg-indigo-800 rounded-2xl transition-all">
+                        <i class="fas fa-calendar-alt w-5"></i> <span>Mon Horaire</span>
+                    </button>
+                    <button onclick="showSection('actu', this)" class="nav-btn w-full flex items-center gap-4 p-4 hover:bg-indigo-900 rounded-2xl transition-all text-indigo-200">
+                        <i class="fas fa-bullhorn w-5"></i> <span>Actualités</span>
+                    </button>
+                    <button onclick="showSection('profile', this)" class="nav-btn w-full flex items-center gap-4 p-4 hover:bg-indigo-900 rounded-2xl transition-all text-indigo-200">
+                        <i class="fas fa-user-circle w-5"></i> <span>Mon Profil</span>
+                    </button>
+                    <div class="pt-10">
+                        <button onclick="deconnexion()" class="w-full flex items-center gap-4 p-4 text-rose-400 hover:bg-rose-950/30 rounded-2xl transition-all font-bold">
+                            <i class="fas fa-power-off w-5"></i> <span>Déconnexion</span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="flex-1 flex flex-col">
+            <header class="bg-white border-b h-20 flex items-center justify-between px-8 sticky top-0 z-10 shadow-sm">
+                <div class="flex flex-col">
+                    <span id="promoBadge" class="text-[10px] font-black text-indigo-600 uppercase tracking-widest"></span>
+                    <h1 id="welcomeTitle" class="text-lg font-bold text-slate-800 italic">Chargement...</h1>
+                </div>
+                <div id="miniAvatar" class="h-10 w-10 bg-indigo-100 rounded-xl flex items-center justify-center font-black text-indigo-900 text-xs"></div>
+            </header>
+
+            <div class="p-8">
+                <!-- SECTION 1 : HORAIRES DYNAMIQUES -->
+                <div id="section-horaires" class="section-content animate-in fade-in duration-500">
+                    <div class="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="p-6 border-b bg-slate-50/50 flex justify-between items-center">
+                            <h3 class="font-black text-slate-700 italic uppercase text-sm">Emploi du temps personnalisé</h3>
+                            <span class="text-[10px] font-black text-indigo-500 uppercase tracking-widest">ISTAM 2026</span>
+                        </div>
+                        <div class="p-6">
+                            <table class="w-full text-left text-sm">
+                                <tbody id="horaireTable">
+                                    <!-- Rempli par JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2 : ACTUALITÉS -->
+                <div id="section-actu" class="section-content hidden animate-in fade-in duration-500">
+                    <h2 class="text-2xl font-black text-slate-800 italic mb-6">Fil d'actualités</h2>
+                    <div id="newsContainer" class="max-w-4xl space-y-6">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+
+                <!-- SECTION 4 : PROFIL -->
+                <div id="section-profile" class="section-content hidden animate-in fade-in duration-500">
+                    <div class="max-w-2xl bg-white rounded-[3rem] shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="h-32 bg-indigo-950 flex items-center px-10">
+                            <h2 class="text-white font-black text-2xl italic uppercase tracking-tighter">Carte d'étudiant numérique</h2>
+                        </div>
+                        <div class="px-10 pb-12">
+                            <div class="flex items-end gap-8 -mt-12 mb-10 relative z-20">
+                                <div id="mainAvatar" class="h-32 w-32 bg-white rounded-[2rem] border-[6px] border-white shadow-xl flex items-center justify-center text-3xl font-black text-indigo-900"></div>
+                            </div>
+                            <div class="space-y-6">
+                                <div>
+                                    <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-1">Identité</p>
+                                    <h2 id="profName" class="text-3xl font-black italic text-slate-900"></h2>
+                                    <p id="profMatricule" class="font-mono text-indigo-600 font-bold mt-1 tracking-widest"></p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 pt-6 border-t">
+                                    <div class="bg-slate-50 p-4 rounded-2xl">
+                                        <p class="text-[10px] font-black text-slate-400 uppercase">Promotion</p>
+                                        <p id="profPromo" class="font-bold text-slate-700"></p>
+                                    </div>
+                                    <div class="bg-slate-50 p-4 rounded-2xl">
+                                        <p class="text-[10px] font-black text-slate-400 uppercase">Filière</p>
+                                        <p id="profService" class="font-bold text-slate-700"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // RÉCUPÉRATION DE L'ÉTUDIANT CONNECTÉ
+        const student = JSON.parse(sessionStorage.getItem('etudiant_connecte'));
+        if(!student) window.location.href = 'connexion.html';
+
+        // INITIALISATION DES TEXTES
+        document.getElementById('welcomeTitle').innerText = "Salut, " + student.name;
+        document.getElementById('promoBadge').innerText = student.promo + " | " + student.fac;
+        document.getElementById('profName').innerText = student.name;
+        document.getElementById('profMatricule').innerText = "ID: " + student.id;
+        document.getElementById('profPromo').innerText = student.promo;
+        document.getElementById('profService').innerText = student.service;
+
+        const initials = student.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0,2);
+        document.getElementById('miniAvatar').innerText = initials;
+        document.getElementById('mainAvatar').innerText = initials;
+
+        // --- CHARGEMENT DYNAMIQUE DES DONNÉES ---
+
+        function renderAll() {
+            // 1. Charger les Horaires
+            const horaires = JSON.parse(localStorage.getItem('univ_horaires')) || [];
+            const hTable = document.getElementById('horaireTable');
+            const hFiltrés = horaires.filter(h => h.promo === student.promo && h.fac === student.fac && h.service === student.service);
+            
+            hTable.innerHTML = hFiltrés.length ? "" : "<tr><td class='p-4 italic text-slate-400'>Aucun horaire publié pour votre groupe.</td></tr>";
+            hFiltrés.forEach(h => {
+                hTable.innerHTML += `
+                    <tr class="border-b">
+                        <td class="py-4 font-black text-indigo-900 w-24 uppercase text-xs">${h.jour}</td>
+                        <td class="py-4 font-medium text-slate-700">${h.details}</td>
+                    </tr>`;
+            });
+
+            // 3. Charger les News
+            const news = JSON.parse(localStorage.getItem('univ_news')) || [];
+            const nContainer = document.getElementById('newsContainer');
+            nContainer.innerHTML = news.length ? "" : "<p class='text-slate-400 italic font-bold'>Aucune annonce pour le moment.</p>";
+            news.forEach(n => {
+                nContainer.innerHTML += `
+                    <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100 border-l-8 border-indigo-600">
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">${n.date}</p>
+                        <h4 class="text-xl font-black text-slate-800 mb-2 italic uppercase tracking-tighter">${n.title}</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">${n.desc}</p>
+                    </div>`;
+            });
+        }
+
+        // NAVIGATION ENTRE SECTIONS
+        function showSection(id, btn) {
+            document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+            document.getElementById('section-' + id).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('bg-indigo-800', 'text-white');
+                b.classList.add('hover:bg-indigo-900', 'text-indigo-200');
+            });
+            btn.classList.add('bg-indigo-800', 'text-white');
+            btn.classList.remove('text-indigo-200');
+        }
+
+        function deconnexion() {
+            sessionStorage.clear();
+            window.location.href = 'connexion.html';
+        }
+
+        // Lancement initial
+        renderAll();
+    </script>
+</body>
+</html>

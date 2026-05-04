@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTAM Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .active-link { @apply bg-indigo-600 text-white shadow-lg; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800">
+
+    <!-- LOGIN -->
+    <div id="loginScreen" class="fixed inset-0 bg-slate-900 z-[100] flex items-center justify-center p-6">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center border-b-8 border-indigo-500">
+            <h2 class="text-2xl font-black mb-6 italic">ISTAM ADMIN</h2>
+            <input id="adminPass" type="password" placeholder="Mot de passe" class="w-full px-4 py-3 rounded-xl border mb-4 outline-none focus:ring-2 focus:ring-indigo-500">
+            <button onclick="checkPass()" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-black hover:bg-indigo-700 transition">ENTRER</button>
+        </div>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <div id="adminPanel" class="hidden flex min-h-screen">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-slate-900 text-white flex flex-col fixed h-full z-40">
+            <div class="p-6 border-b border-slate-800 text-center">
+                <div class="flex items-center gap-2">
+        <!-- Remplacez 'logo-istam.png' par le nom de votre fichier -->
+        <img src="istam.jpg" alt="Logo ISTAM" class="w-10 h-10 object-contain">
+        <span class="font-black text-2xl tracking-tighter text-white uppercase">ISTAM</span>
+    </div>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2">
+                <button onclick="showTab('tab-students')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition hover:bg-slate-800 active-link">
+                    <i class="fas fa-users"></i> Étudiants
+                </button>
+                <button onclick="showTab('tab-schedule')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition hover:bg-slate-800">
+                    <i class="fas fa-calendar-alt"></i> Horaires
+                </button>
+                <button onclick="showTab('tab-news')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition hover:bg-slate-800">
+                    <i class="fas fa-newspaper"></i> Actualités
+                </button>
+                <button onclick="showTab('tab-reset')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition hover:bg-slate-800">
+                    <i class="fas fa-broom"></i> Maintenance
+                </button>
+            </nav>
+
+            <div class="p-4">
+                <button onclick="location.reload()" class="w-full bg-rose-500/10 text-rose-500 p-3 rounded-xl text-xs font-black uppercase border border-rose-500/20 hover:bg-rose-500 hover:text-white transition">Déconnexion</button>
+            </div>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <main class="flex-1 ml-64 p-8">
+            
+            <!-- SECTION : ÉTUDIANTS (Inchangée) -->
+            <section id="tab-students" class="tab-content active space-y-6">
+                <div class="flex justify-between items-end border-b pb-4">
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-800 italic uppercase tracking-tighter">Registres Académiques</h2>
+                        <p class="text-[10px] text-slate-500 font-bold uppercase">Base de données structurée par département</p>
+                    </div>
+                </div>
+                <div class="grid lg:grid-cols-4 gap-8">
+                    <div class="lg:col-span-1">
+                        <div class="bg-white p-6 rounded-3xl border shadow-sm sticky top-24">
+                            <h3 class="font-black text-[10px] uppercase mb-4 text-indigo-600 border-l-4 border-indigo-500 pl-2">Nouvelle Inscription</h3>
+                            <div class="space-y-3">
+                                <input id="stdName" type="text" placeholder="Nom complet" class="w-full p-3 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-100">
+                                <select id="stdFac" onchange="sync('stdFac', 'stdService')" class="w-full p-3 border rounded-xl text-xs font-bold bg-slate-50"></select>
+                                <select id="stdService" class="w-full p-3 border rounded-xl text-xs font-bold"></select>
+                                <select id="stdPromo" class="w-full p-3 border rounded-xl text-xs font-bold">
+                                    <option value="L1">Promotion L1</option>
+                                    <option value="L2">Promotion L2</option>
+                                    <option value="L3">Promotion L3</option>
+                                </select>
+                                <button onclick="addStudent()" class="w-full bg-indigo-600 text-white font-black py-4 rounded-2xl hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">VALIDER</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3" id="tableStdContainer"></div>
+                </div>
+            </section>
+
+            <!-- SECTION : HORAIRES (Avec Modification/Suppression) -->
+            <section id="tab-schedule" class="tab-content space-y-6">
+                <h2 class="text-2xl font-black text-slate-800 italic">Gestion des Horaires</h2>
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="bg-indigo-900 text-white p-6 rounded-[2rem] shadow-xl h-fit">
+                        <input type="hidden" id="hIndex" value="-1">
+                        <div class="grid grid-cols-1 gap-3">
+                            <select id="hFac" onchange="sync('hFac', 'hService')" class="p-3 rounded-xl text-slate-900 font-bold text-sm"></select>
+                            <select id="hPromo" class="p-3 rounded-xl text-slate-900 font-bold text-sm">
+                                <option value="L1">L1</option><option value="L2">L2</option><option value="L3">L3</option>
+                            </select>
+                            <select id="hService" class="p-3 rounded-xl text-slate-900 font-bold text-sm"></select>
+                            <input id="hJour" type="text" placeholder="Jour (ex: Lundi)" class="p-3 rounded-xl text-slate-900 text-sm">
+                            <textarea id="hDetails" placeholder="Heure - Matière - Salle" class="p-3 rounded-xl text-slate-900 text-sm h-24"></textarea>
+                            <button onclick="saveH()" id="btnH" class="bg-indigo-500 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-indigo-400 transition">Publier</button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 space-y-4" id="hList"></div>
+                </div>
+            </section>
+
+            <!-- SECTION : ACTUALITÉS (Ajoutée) -->
+            <section id="tab-news" class="tab-content space-y-6">
+                <h2 class="text-2xl font-black text-slate-800 italic">Actualités & Flash Infos</h2>
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="bg-amber-500 text-white p-6 rounded-[2rem] shadow-xl h-fit">
+                        <input type="hidden" id="nIndex" value="-1">
+                        <div class="space-y-3">
+                            <input id="nTitle" type="text" placeholder="Titre de l'info" class="w-full p-3 rounded-xl text-slate-900 text-sm font-bold">
+                            <textarea id="nContent" placeholder="Message aux étudiants..." class="w-full p-3 rounded-xl text-slate-900 text-sm h-32"></textarea>
+                            <button onclick="saveNews()" id="btnNews" class="w-full bg-slate-900 py-4 rounded-2xl font-black uppercase hover:bg-slate-800 transition">Diffuser l'alerte</button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 space-y-4" id="newsList"></div>
+                </div>
+            </section>
+
+            <!-- SECTION : MAINTENANCE -->
+            <section id="tab-reset" class="tab-content space-y-6">
+                <h2 class="text-2xl font-black text-slate-800 italic">Maintenance du Système</h2>
+                <div class="bg-white p-8 rounded-3xl border border-rose-100 shadow-sm">
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="clearData('univ_horaires')" class="p-4 border-2 border-slate-100 rounded-2xl text-sm font-bold hover:bg-rose-50 text-rose-600 transition">Vider les Horaires</button>
+                        <button onclick="clearData('univ_news')" class="p-4 border-2 border-slate-100 rounded-2xl text-sm font-bold hover:bg-rose-50 text-rose-600 transition">Vider les Actualités</button>
+                        <button onclick="resetSystem()" class="col-span-2 bg-rose-600 text-white p-4 rounded-2xl font-black uppercase text-xs tracking-widest mt-4">Tout réinitialiser</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const istamStructure = {
+            "Sciences & Tech": ["Génie Informatique", "Réseaux et Télécoms", "Électricité Industrielle"],
+            "Droit & Gestion": ["Droit Privé", "Droit Public", "Gestion des Entreprises", "Comptabilité"],
+            "Santé": ["Sciences Infirmières", "Nutrition Humaine", "Santé Publique"]
+        };
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-link'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active-link');
+            refresh();
+        }
+
+        function checkPass() {
+            if(document.getElementById('adminPass').value === "admin123") {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                init();
+            }
+        }
+
+        function init() {
+            ['stdFac', 'hFac'].forEach(id => {
+                const sel = document.getElementById(id);
+                sel.innerHTML = '<option value="">-- Sélection Faculté --</option>';
+                Object.keys(istamStructure).forEach(f => sel.innerHTML += `<option value="${f}">${f}</option>`);
+            });
+            refresh();
+        }
+
+        function sync(fId, sId) {
+            const fac = document.getElementById(fId).value;
+            const sSel = document.getElementById(sId);
+            sSel.innerHTML = '<option value="">-- Filière --</option>';
+            if(fac) istamStructure[fac].forEach(s => sSel.innerHTML += `<option value="${s}">${s}</option>`);
+        }
+
+        function refresh() {
+            renderStudents();
+            renderH();
+            renderNews();
+        }
+
+        // --- ÉTUDIANTS ---
+        function renderStudents() {
+            const db = JSON.parse(localStorage.getItem('univ_db')) || [];
+            const container = document.getElementById('tableStdContainer');
+            container.innerHTML = "";
+            if (db.length === 0) {
+                container.innerHTML = "<p class='text-center text-slate-400 py-10 italic'>Aucun étudiant inscrit.</p>";
+                return;
+            }
+            const organized = {};
+            db.forEach(s => {
+                if (!organized[s.fac]) organized[s.fac] = {};
+                if (!organized[s.fac][s.promo]) organized[s.fac][s.promo] = {};
+                if (!organized[s.fac][s.promo][s.service]) organized[s.fac][s.promo][s.service] = [];
+                organized[s.fac][s.promo][s.service].push(s);
+            });
+
+            for (const fac in organized) {
+                for (const promo in organized[fac]) {
+                    for (const service in organized[fac][promo]) {
+                        let tableHTML = `<div class="mb-8 bg-white rounded-2xl shadow-sm border overflow-hidden">
+                            <div class="bg-slate-800 text-white p-3 flex justify-between items-center">
+                                <h4 class="text-[10px] font-black uppercase font-mono">${fac} > ${promo} > ${service}</h4>
+                            </div>
+                            <table class="w-full text-left text-xs">
+                                <tbody class="divide-y">`;
+                        organized[fac][promo][service].forEach((s) => {
+                            const realIndex = db.findIndex(item => item.id === s.id);
+                            tableHTML += `<tr class="hover:bg-slate-50">
+                                <td class="p-3 font-mono font-bold text-indigo-600">${s.id}</td>
+                                <td class="p-3 font-bold uppercase">${s.name}</td>
+                                <td class="p-3 text-right"><button onclick="drop('univ_db', ${realIndex})" class="text-rose-400"><i class="fas fa-user-minus"></i></button></td>
+                            </tr>`;
+                        });
+                        tableHTML += `</tbody></table></div>`;
+                        container.innerHTML += tableHTML;
+                    }
+                }
+            }
+        }
+
+        function addStudent() {
+            const n = document.getElementById('stdName').value;
+            const f = document.getElementById('stdFac').value;
+            const s = document.getElementById('stdService').value;
+            const p = document.getElementById('stdPromo').value;
+            if(!n || !s) return alert("Champs vides !");
+            let db = JSON.parse(localStorage.getItem('univ_db')) || [];
+            db.push({id: Date.now().toString().slice(-8), name: n, fac: f, service: s, promo: p});
+            localStorage.setItem('univ_db', JSON.stringify(db));
+            document.getElementById('stdName').value = "";
+            refresh();
+        }
+
+        // --- HORAIRES (MODIFIABLES) ---
+        function saveH() {
+            const idx = parseInt(document.getElementById('hIndex').value);
+            const data = {
+                fac: document.getElementById('hFac').value,
+                service: document.getElementById('hService').value,
+                promo: document.getElementById('hPromo').value,
+                jour: document.getElementById('hJour').value,
+                details: document.getElementById('hDetails').value
+            };
+            let db = JSON.parse(localStorage.getItem('univ_horaires')) || [];
+            if(idx === -1) db.push(data); else db[idx] = data;
+            localStorage.setItem('univ_horaires', JSON.stringify(db));
+            
+            document.getElementById('hIndex').value = "-1";
+            document.getElementById('btnH').innerText = "Publier";
+            document.getElementById('hJour').value = "";
+            document.getElementById('hDetails').value = "";
+            refresh();
+        }
+
+        function renderH() {
+            const db = JSON.parse(localStorage.getItem('univ_horaires')) || [];
+            const list = document.getElementById('hList');
+            list.innerHTML = "";
+            db.forEach((h, i) => {
+                list.innerHTML += `<div class="bg-white p-4 rounded-2xl border flex justify-between items-center shadow-sm">
+                    <div>
+                        <span class="text-[9px] font-black bg-indigo-100 text-indigo-600 px-2 py-1 rounded-md uppercase">${h.promo} | ${h.service}</span>
+                        <h4 class="font-bold text-slate-800 mt-1">${h.jour}</h4>
+                        <p class="text-xs text-slate-500 whitespace-pre-line">${h.details}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="editH(${i})" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition"><i class="fas fa-edit text-xs"></i></button>
+                        <button onclick="drop('univ_horaires', ${i})" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition"><i class="fas fa-trash text-xs"></i></button>
+                    </div>
+                </div>`;
+            });
+        }
+
+        function editH(i) {
+            const db = JSON.parse(localStorage.getItem('univ_horaires'));
+            const h = db[i];
+            document.getElementById('hFac').value = h.fac;
+            sync('hFac', 'hService');
+            document.getElementById('hService').value = h.service;
+            document.getElementById('hPromo').value = h.promo;
+            document.getElementById('hJour').value = h.jour;
+            document.getElementById('hDetails').value = h.details;
+            document.getElementById('hIndex').value = i;
+            document.getElementById('btnH').innerText = "Mettre à jour";
+        }
+
+        // --- ACTUALITÉS ---
+        function saveNews() {
+            const idx = parseInt(document.getElementById('nIndex').value);
+            const data = {
+                title: document.getElementById('nTitle').value,
+                content: document.getElementById('nContent').value,
+                date: new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute:'2-digit'})
+            };
+            let db = JSON.parse(localStorage.getItem('univ_news')) || [];
+            if(idx === -1) db.push(data); else db[idx] = data;
+            localStorage.setItem('univ_news', JSON.stringify(db));
+            
+            document.getElementById('nIndex').value = "-1";
+            document.getElementById('nTitle').value = "";
+            document.getElementById('nContent').value = "";
+            document.getElementById('btnNews').innerText = "Diffuser l'alerte";
+            refresh();
+        }
+
+        function renderNews() {
+            const db = JSON.parse(localStorage.getItem('univ_news')) || [];
+            const list = document.getElementById('newsList');
+            list.innerHTML = "";
+            db.forEach((n, i) => {
+                list.innerHTML += `<div class="bg-white p-5 rounded-3xl border shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-black text-slate-800">${n.title}</h4>
+                            <p class="text-[10px] text-amber-600 font-bold mb-2">${n.date}</p>
+                            <p class="text-sm text-slate-600">${n.content}</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="editNews(${i})" class="text-slate-400 hover:text-blue-600"><i class="fas fa-edit"></i></button>
+                            <button onclick="drop('univ_news', ${i})" class="text-slate-400 hover:text-rose-600"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+        }
+
+        function editNews(i) {
+            const db = JSON.parse(localStorage.getItem('univ_news'));
+            const n = db[i];
+            document.getElementById('nTitle').value = n.title;
+            document.getElementById('nContent').value = n.content;
+            document.getElementById('nIndex').value = i;
+            document.getElementById('btnNews').innerText = "Mettre à jour l'info";
+        }
+
+        // --- UTILS ---
+        function drop(key, i) {
+            let db = JSON.parse(localStorage.getItem(key));
+            db.splice(i, 1);
+            localStorage.setItem(key, JSON.stringify(db));
+            refresh();
+        }
+
+        function clearData(key) {
+            if(confirm("Confirmer la suppression ?")) {
+                localStorage.setItem(key, "[]");
+                refresh();
+            }
+        }
+
+        function resetSystem() {
+            if(confirm("Tout effacer ?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

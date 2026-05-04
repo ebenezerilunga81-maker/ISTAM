@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Modernisation | ISTAM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+    .hero-bg { 
+        /* On met l'image directement en fond ici */
+        background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(30, 27, 75, 0.8)), 
+                    url('istam.JPG');
+        background-size: cover;
+        background-position: center;
+    }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- NAVIGATION PRO -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+       <!-- LOGO AVEC IMAGE -->
+<div class="flex items-center gap-2">
+    <!-- Remplacez 'logo-istam.png' par le nom réel de votre fichier image -->
+    <img src="istam.jpg" alt="Logo ISTAM" class="w-10 h-10 md:w-12 md:h-12 object-contain">
+    
+    <span class="font-black text-xl md:text-2xl tracking-tighter text-indigo-950 uppercase">ISTAM</span>
+</div>
+        <!-- LIENS : Adaptés pour mobile -->
+        <div class="flex items-center gap-3 md:gap-8">
+            <a href="index.html" class="hidden sm:block text-sm font-bold text-slate-600 hover:text-indigo-600">Accueil</a>
+            <!-- Bouton Espace Étudiant plus petit sur mobile -->
+            <a href="#facultes" class="hidden sm:block text-sm font-bold text-slate-600 hover:text-indigo-600">Facultés</a>
+            <a href="#Contactez" class="hidden sm:block text-sm font-bold text-slate-600 hover:text-indigo-600">Contactez nous</a>
+            <a href="#presentation" class="hidden sm:block text-sm font-bold text-slate-600 hover:text-indigo-600">A propos de nous</a>
+            <a href="connexion.html" class="bg-indigo-900 text-white px-4 py-2 md:px-8 md:py-3 rounded-full text-xs md:text-sm font-bold shadow-lg">
+                Espace Étudiant
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+    <!-- HÉRO - IMPACT VISUEL -->
+    <!-- SECTION HERO AVEC TEXTE SUPERPOSÉ -->
+<header class="pt-48 pb-32 hero-bg text-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <div class="space-y-8 max-w-3xl mx-auto">
+            <h1 class="text-5xl lg:text-7xl font-black leading-tight italic">
+                L'Excellence <br> <span class="text-indigo-400">Technologique</span> à votre portée.
+            </h1>
+            <p class="text-lg text-slate-200 font-medium leading-relaxed">
+                Inscrivez-vous dès maintenant dans l'une des universités les plus modernes. 
+                Une formation tournée vers l'avenir et l'innovation numérique.
+            </p>
+    </div>
+</header>
+
+    <!-- PRÉSENTATION DE L'UNIVERSITÉ -->
+    <section id="presentation" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-indigo-600 font-bold uppercase tracking-widest text-sm">À propos</span>
+                <h2 class="text-4xl font-extrabold mt-2 mb-6">Un héritage tourné vers l'avenir</h2>
+                <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                    ISTAM s'engage à offrir un cadre d'apprentissage qui allie tradition académique et outils technologiques de pointe. Notre mission est de simplifier la vie de nos 1000 étudiants.
+                </p>
+              
+            </div>
+            <div class="rounded-[2rem] overflow-hidden shadow-2xl rotate-2">
+                <img src="istam.jpg" alt="Notre Université" class="rounded-[3rem] shadow-2xl border border-white/10">
+            </div>
+        </div>
+    </section>
+
+    <!-- FACULTÉS -->
+    <section id="facultes" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold italic text-indigo-900 tracking-tighter">Nos Facultés</h2>
+                <p class="text-slate-500 mt-4 uppercase text-sm tracking-widest font-bold">Un choix d'excellence pour chaque profil</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Faculté 1 -->
+                <div class="group bg-slate-50 p-8 rounded-3xl border border-slate-200 hover:bg-indigo-900 hover:text-white transition-all duration-500">
+                    <i class="fas fa-laptop-code text-4xl text-indigo-600 mb-6 group-hover:text-indigo-300"></i>
+                    <h3 class="text-2xl font-bold mb-4">Sciences & Technologie</h3>
+                    <p class="text-slate-500 group-hover:text-indigo-100">Informatique, IA et Ingénierie durable.</p>
+                </div>
+                <!-- Faculté 2 -->
+                <div class="group bg-slate-50 p-8 rounded-3xl border border-slate-200 hover:bg-indigo-900 hover:text-white transition-all duration-500">
+                    <i class="fas fa-briefcase text-4xl text-indigo-600 mb-6 group-hover:text-indigo-300"></i>
+                    <h3 class="text-2xl font-bold mb-4">Gestion & Économie</h3>
+                    <p class="text-slate-500 group-hover:text-indigo-100">Management international et Finance.</p>
+                </div>
+                <!-- Faculté 3 -->
+                <div class="group bg-slate-50 p-8 rounded-3xl border border-slate-200 hover:bg-indigo-900 hover:text-white transition-all duration-500">
+                    <i class="fas fa-gavel text-4xl text-indigo-600 mb-6 group-hover:text-indigo-300"></i>
+                    <h3 class="text-2xl font-bold mb-4">Sante</h3>
+                    <p class="text-slate-500 group-hover:text-indigo-100">Laboratoire et Sage femme.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- SECTION CONTACT (Design inspiré de 2.PNG) -->
+<section id="Contactez" class="py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <!-- En-tête de section -->
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black text-slate-900 mb-4 italic">Restons en contact</h2>
+            <p class="text-slate-500 font-medium italic">Notre équipe est disponible pour répondre à vos questions.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+            
+            <!-- BLOC GAUCHE : INFOS DE CONTACT -->
+            <div class="space-y-6">
+                <!-- Téléphone -->
+                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 flex items-center gap-6 group hover:shadow-md transition-all">
+                    <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 text-xl group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-slate-900 italic">Téléphone</h4>
+                        <p class="text-sm text-indigo-600 font-bold">+243 993 891 068</p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 flex items-center gap-6 group hover:shadow-md transition-all">
+                    <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 text-xl group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-slate-900 italic">Email</h4>
+                        <p class="text-sm text-indigo-600 font-bold">ebenezerilunga81@gmail.com</p>
+                    </div>
+                </div>
+
+                <!-- Adresse -->
+                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 flex items-center gap-6 group hover:shadow-md transition-all">
+                    <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 text-xl group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-slate-900 italic">Adresse</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed font-medium">
+                            Plaza,<br>Kinshasa / Nsele, Rép. Dém. du Congo
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOC DROITE : FORMULAIRE DE MESSAGE -->
+            <div class="bg-white p-8 md:p-12 rounded-[3rem] shadow-xl border border-slate-100">
+                <h3 class="text-2xl font-black text-slate-900 mb-2 italic">Envoyez-nous un message</h3>
+                <p class="text-slate-400 text-sm mb-8 font-medium">Nous vous répondrons dans les meilleurs délais.</p>
+                
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-black uppercase text-slate-400 tracking-widest ml-2">Nom complet</label>
+                            <input type="text" placeholder="Votre nom" class="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all italic text-sm">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-black uppercase text-slate-400 tracking-widest ml-2">Email</label>
+                            <input type="email" placeholder="votre@email.com" class="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all italic text-sm">
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase text-slate-400 tracking-widest ml-2">Sujet</label>
+                        <input type="text" placeholder="Sujet de votre message" class="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all italic text-sm">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase text-slate-400 tracking-widest ml-2">Message</label>
+                        <textarea rows="4" placeholder="Votre message..." class="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all italic text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-indigo-900 text-white font-black py-5 rounded-2xl shadow-lg hover:bg-indigo-800 transition-all hover:-translate-y-1 uppercase tracking-widest text-xs">
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+    <!-- PIED DE PAGE (FOOTER) ADAPTÉ ISTAM -->
+<footer class="bg-[#0f172a] text-slate-300 pt-16 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        
+       <!-- Colonne 1 du Footer avec votre vrai Logo -->
+<div class="space-y-6">
+    <div class="flex items-center gap-2">
+        <!-- Remplacez 'logo-istam.png' par le nom de votre fichier -->
+        <img src="istam.jpg" alt="Logo ISTAM" class="w-10 h-10 object-contain">
+        <span class="font-black text-2xl tracking-tighter text-white uppercase">ISTAM</span>
+    </div>
+    <p class="text-sm leading-relaxed text-slate-400">
+        <span class="text-white font-bold italic">INSTITUT SUPÉRIEUR DES TECHNIQUES APPLIQUÉES ET DE MANAGEMENT</span> est un établissement public d’enseignement supérieur et technique, situé à Kinshasa, en République Démocratique du Congo.
+    </p>
+</div>
+        <!-- Colonne 2 : Navigation -->
+        <div>
+            <h4 class="text-white font-black uppercase text-sm mb-6 tracking-widest italic underline decoration-indigo-500 decoration-2 underline-offset-8">Navigation</h4>
+            <ul class="space-y-4 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-indigo-400 transition">Accueil</a></li>
+                <li><a href="#" class="hover:text-indigo-400 transition">À propos</a></li>
+                <li><a href="#" class="hover:text-indigo-400 transition">Nos Facultés</a></li>
+                <li><a href="https://wa.me/243993891068" class="hover:text-indigo-400 transition">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Services -->
+        <div>
+            <h4 class="text-white font-black uppercase text-sm mb-6 tracking-widest italic underline decoration-indigo-500 decoration-2 underline-offset-8">Services</h4>
+            <ul class="space-y-4 text-sm font-medium">
+                <li><a href="admin.html" class="hover:text-indigo-400 transition">Espace Administration</a></li>
+                <li><a href="connexion.html" class="hover:text-indigo-400 transition">Espace Étudiant</a></li>
+                <li><a href="#" class="hover:text-indigo-400 transition opacity-50 cursor-not-allowed">Application Mobile (Bientôt)</a></li>
+                <li><a href="connexion.html" class="hover:text-indigo-400 transition font-bold text-indigo-400">Résultats en ligne</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 4 : Contact -->
+        <div>
+            <h4 class="text-white font-black uppercase text-sm mb-6 tracking-widest italic underline decoration-indigo-500 decoration-2 underline-offset-8">Contact</h4>
+            <ul class="space-y-5 text-sm">
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-map-marker-alt text-indigo-500 mt-1"></i>
+                    <span>Plaza,<br>Kinshasa / Nsele, Rép. Dém. du Congo</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-phone-alt text-indigo-500"></i>
+                    <a href="tel:+243993891068" class="hover:text-white transition">+243 993 891 068</a>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-indigo-500"></i>
+                    <a href="mailto:contact@istam.cd" class="hover:text-white transition">contact@istam.cd</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Barre de copyright en bas -->
+    <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-widest">
+        <p>© 2026 <span class="text-slate-300">ISTAM</span>. TOUS DROITS RÉSERVÉS.</p>
+        <p>CONÇU PAR <span class="text-indigo-400 hover:text-indigo-300 cursor-pointer">BUKASA ILUNGA Ebenezer</span></p>
+    </div>
+</footer>
+
+<!-- BOUTON RETOUR EN HAUT (Floating Button) -->
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-8 right-8 bg-indigo-600 text-white w-12 h-12 rounded-2xl shadow-2xl flex items-center justify-center hover:bg-indigo-700 transition-all hover:-translate-y-2 z-50">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+</body>
+</html>

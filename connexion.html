@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Étudiant | ISTAM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.2s ease-in-out 0s 2; }
+    </style>
+</head>
+<body class="bg-[#0f172a] min-h-screen flex items-center justify-center p-4 font-sans text-slate-900">
+
+    <div id="loginCard" class="bg-white p-8 md:p-12 rounded-[3rem] shadow-2xl max-w-md w-full transition-all duration-300">
+        <!-- En-tête avec Logo -->
+        <div class="text-center mb-10">
+            <div class="mb-6 transform transition-hover hover:scale-110 duration-300">
+                <!-- Remplacement du cercle par votre logo -->
+                <img src="istam.jpg" alt="Logo ISTAM" class="h-20 mx-auto object-contain">
+            </div>
+            <h2 class="text-3xl font-black text-indigo-950 italic tracking-tighter">PORTAIL ÉTUDIANT</h2>
+            <p class="text-slate-400 text-sm font-medium mt-2">Identifiez-vous pour accéder à vos cours</p>
+        </div>
+
+        <div class="space-y-6">
+            <!-- Champ ID -->
+            <div class="relative">
+                <label class="block text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-3 ml-4">Matricule (8 Chiffres)</label>
+                <div class="relative">
+                    <span class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-300">
+                        <i class="fas fa-id-card"></i>
+                    </span>
+                    <input id="inputID" type="text" maxlength="8" placeholder="Ex: 20261234" 
+                        class="w-full pl-12 pr-5 py-5 rounded-2xl border-2 border-slate-100 outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-50 text-lg font-bold tracking-widest transition-all placeholder:text-slate-200">
+                </div>
+                <!-- Message d'erreur stylisé -->
+                <p id="errorMsg" class="hidden mt-3 text-red-500 text-xs font-black italic ml-4">
+                    <i class="fas fa-times-circle mr-1"></i> ID NON RECONNU. VÉRIFIEZ VOTRE CARTE.
+                </p>
+            </div>
+
+            <!-- Bouton de Connexion -->
+            <button onclick="tentativeConnexion()" id="btnSubmit" class="w-full bg-indigo-900 text-white py-5 rounded-2xl font-black shadow-xl shadow-indigo-100 hover:bg-indigo-800 transition-all active:scale-95 flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
+                <span id="btnText">Accéder à mon espace</span>
+                <i id="btnIcon" class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div class="text-center pt-4">
+                <a href="https://wa.me/243993891068" class="text-[10px] font-black text-slate-400 hover:text-indigo-600 transition uppercase tracking-widest">
+                    Identifiant oublié ? Contactez le secrétariat
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function tentativeConnexion() {
+            const inputID = document.getElementById('inputID');
+            const errorMsg = document.getElementById('errorMsg');
+            const loginCard = document.getElementById('loginCard');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            
+            // Effet de chargement
+            btnText.innerText = "Vérification...";
+            btnIcon.className = "fas fa-spinner fa-spin";
+
+            // Petite pause pour simuler une vérification "pro"
+            setTimeout(() => {
+                const db = JSON.parse(localStorage.getItem('univ_db')) || [];
+                const etudiantTrouve = db.find(s => s.id === inputID.value);
+
+                if(etudiantTrouve) {
+                    sessionStorage.setItem('etudiant_connecte', JSON.stringify(etudiantTrouve));
+                    window.location.href = 'etudiant.html';
+                } else {
+                    // Échec : On interpelle l'utilisateur
+                    btnText.innerText = "Accéder à mon espace";
+                    btnIcon.className = "fas fa-arrow-right";
+                    
+                    errorMsg.classList.remove('hidden');
+                    inputID.classList.add('border-red-500', 'bg-red-50');
+                    loginCard.classList.add('shake');
+                    
+                    // On retire l'animation de secousse après 0.4s
+                    setTimeout(() => loginCard.classList.remove('shake'), 400);
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
