@@ -202,3 +202,5 @@ a.contact-row:hover { background: var(--surface); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+.button-navy { color: white; background: var(--navy); }
+.button-navy:hover { background: var(--blue); }
