@@ -41,13 +41,13 @@ button { font: inherit; }
 .menu-toggle { display: none; }
 
 .hero { background: var(--surface); border-bottom: 1px solid var(--line); }
-.hero-grid { min-height: 475px; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(310px, .82fr); align-items: center; gap: 74px; padding-block: 68px; }
-.hero-copy { max-width: 690px; }
+.hero-grid { min-height: 390px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 0; padding-block: 72px; }
+.hero-copy { max-width: 850px; }
 .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 17px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
 .eyebrow.light { color: #dceaf5; }
 .eyebrow-mark { width: 20px; height: 2px; flex: 0 0 20px; background: currentColor; }
-.hero h1 { max-width: 670px; margin: 0; color: var(--navy); font-size: clamp(38px, 5vw, 59px); font-weight: 720; letter-spacing: -.045em; line-height: 1.09; }
-.hero-lede { max-width: 560px; margin: 21px 0 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+.hero h1 { max-width: 850px; margin: 0; color: var(--navy); font-size: clamp(38px, 5vw, 59px); font-weight: 720; letter-spacing: -.045em; line-height: 1.09; }
+.hero-lede { max-width: 660px; margin: 21px 0 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 28px; }
 .button { min-height: 46px; display: inline-flex; justify-content: center; align-items: center; gap: 18px; padding: 0 18px; border: 1px solid transparent; border-radius: 3px; font-size: 11px; font-weight: 750; transition: background .2s ease, transform .2s ease; }
 .button:hover { transform: translateY(-1px); }
@@ -58,19 +58,6 @@ button { font: inherit; }
 .button-light:hover { background: var(--blue-soft); }
 .text-link { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font-size: 11px; font-weight: 750; }
 .text-link span { color: var(--green); }
-
-.institution-card { padding: 25px 26px; background: white; border: 1px solid var(--line); border-left: 4px solid var(--green); }
-.institution-card-head { display: flex; align-items: flex-start; gap: 15px; }
-.institution-card-head img { width: 58px; height: 58px; flex: 0 0 58px; object-fit: contain; }
-.card-kicker { display: block; margin: 2px 0 6px; color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .13em; }
-.institution-card h2 { margin: 0; color: var(--navy); font-size: 16px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; }
-.institution-card-divider { height: 1px; margin: 20px 0 17px; background: var(--line); }
-.institution-details { display: grid; gap: 13px; margin: 0; }
-.institution-details div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; }
-.institution-details dt { color: #7b8997; font-size: 10px; font-weight: 700; }
-.institution-details dd { margin: 0; color: #34485f; font-size: 11px; line-height: 1.6; }
-.card-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; color: var(--blue); font-size: 10px; font-weight: 800; }
-.card-link span { color: var(--green); }
 
 .facts-bar { background: white; border-bottom: 1px solid var(--line); }
 .facts-inner { min-height: 90px; display: flex; align-items: center; gap: 38px; }
@@ -145,7 +132,7 @@ a.contact-row:hover { background: var(--surface); }
   .primary-navigation { gap: 16px; }
   .brand { min-width: 230px; }
   .brand-copy small { max-width: 250px; }
-  .hero-grid { gap: 38px; }
+  .hero-grid { gap: 0; }
   .about-grid, .contact-grid { gap: 50px; }
   .footer-main { gap: 22px; }
 }
@@ -167,7 +154,7 @@ a.contact-row:hover { background: var(--surface); }
   .primary-navigation.is-open { display: grid; }
   .primary-navigation > a:not(.nav-cta) { padding: 14px 2px; border-bottom: 1px solid var(--line); }
   .nav-cta { justify-content: center; margin-top: 12px; }
-  .hero-grid { min-height: unset; grid-template-columns: 1fr; gap: 35px; padding-block: 54px 46px; }
+  .hero-grid { min-height: unset; grid-template-columns: 1fr; gap: 0; padding-block: 54px 46px; }
   .hero h1 { max-width: 600px; font-size: clamp(35px, 9vw, 48px); }
   .hero-lede { font-size: 13px; }
   .institution-card { padding: 21px; }
