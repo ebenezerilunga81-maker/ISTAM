@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: istam-site-api
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true

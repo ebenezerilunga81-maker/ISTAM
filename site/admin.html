@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b64">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Administration des publications — ISTAM</title>
+  <link rel="icon" href="/istam.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <a class="admin-skip" href="#admin-main">Aller au contenu</a>
+  <header class="admin-header">
+    <a class="admin-brand" href="/" aria-label="ISTAM, retour au site public">
+      <img src="/istam.jpg" alt="" width="48" height="48">
+      <span><strong>ISTAM</strong><small>Administration</small></span>
+    </a>
+    <a class="admin-site-link" href="/">Voir le site public <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="admin-main" id="admin-main">
+    <section class="auth-view" id="auth-view" aria-labelledby="auth-title">
+      <div class="auth-intro">
+        <p class="admin-eyebrow">ESPACE SÉCURISÉ</p>
+        <h1 id="auth-title">Administration des publications</h1>
+        <p>Connectez-vous pour rédiger et publier les actualités de l’ISTAM.</p>
+      </div>
+      <div class="auth-card">
+        <form id="login-form" class="admin-form" hidden>
+          <h2>Connexion</h2>
+          <label for="login-email">Adresse email</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+          <label for="login-password">Mot de passe</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <button class="admin-button admin-button-primary auth-submit" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="setup-form" class="admin-form" hidden>
+          <h2>Créer le premier compte</h2>
+          <p class="form-hint">Cette étape n’est disponible qu’une fois. L’ISTAM doit vous remettre la clé de première configuration.</p>
+          <label for="setup-key">Clé de première configuration</label>
+          <input id="setup-key" name="setupKey" type="password" autocomplete="off" required>
+          <label for="setup-email">Adresse email de l’administrateur</label>
+          <input id="setup-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+          <label for="setup-password">Choisir un mot de passe</label>
+          <input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <small class="password-hint">12 caractères minimum.</small>
+          <button class="admin-button admin-button-primary auth-submit" type="submit">Créer le compte <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+        <div class="auth-unavailable" id="auth-unavailable" hidden>
+          <h2>Accès indisponible</h2>
+          <p>La connexion n’est pas disponible pour le moment. Contactez la personne qui administre le site ISTAM.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden aria-labelledby="dashboard-title">
+      <div class="dashboard-heading">
+        <div><p class="admin-eyebrow">COMMUNICATION INSTITUTIONNELLE</p><h1 id="dashboard-title">Actualités et annonces</h1><p>Rédigez les informations destinées au site public de l’ISTAM.</p></div>
+        <div class="admin-account"><span class="admin-account-name" id="admin-email"></span><button type="button" class="admin-button admin-button-quiet" id="logout-button">Déconnexion</button></div>
+      </div>
+
+      <div class="dashboard-toolbar"><div><h2>Publications</h2><p>Brouillons visibles seulement par l’administration.</p></div><button type="button" class="admin-button admin-button-primary" id="new-post-button">+ Nouvelle publication</button></div>
+
+      <section class="editor-card" id="editor-card" hidden aria-labelledby="editor-title">
+        <div class="editor-heading"><div><p class="admin-eyebrow">ÉDITION</p><h2 id="editor-title">Nouvelle publication</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Fermer le formulaire">×</button></div>
+        <form id="post-form" class="admin-form">
+          <label for="post-title">Titre <span>Obligatoire</span></label>
+          <input id="post-title" name="title" maxlength="160" required>
+          <label for="post-summary">Résumé <span>Facultatif</span></label>
+          <textarea id="post-summary" name="summary" rows="3" maxlength="360" placeholder="Quelques lignes pour présenter l’information."></textarea>
+          <label for="post-content">Contenu <span>Obligatoire</span></label>
+          <textarea id="post-content" name="content" rows="11" maxlength="30000" required placeholder="Rédigez votre information ici. Les paragraphes et retours à la ligne seront conservés."></textarea>
+          <div class="attachment-box" id="attachment-box" hidden>
+            <div><h3>Images et documents</h3><p>JPEG, PNG, WebP ou PDF · 10 Mo maximum par fichier.</p></div>
+            <div class="attachment-upload"><input id="post-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><button type="button" class="admin-button admin-button-outline" id="upload-file-button">Ajouter un fichier</button></div>
+            <ul class="attachment-list" id="attachment-list"></ul>
+          </div>
+          <p class="form-message" id="editor-message" role="status" aria-live="polite"></p>
+          <div class="editor-actions"><button type="button" class="admin-button admin-button-quiet" id="cancel-editor">Annuler</button><button type="submit" class="admin-button admin-button-outline" data-status="draft">Enregistrer en brouillon</button><button type="submit" class="admin-button admin-button-primary" data-status="published">Publier</button></div>
+        </form>
+      </section>
+
+      <section class="publication-list" id="publication-list" aria-live="polite" aria-label="Publications de l’ISTAM"></section>
+      <p class="form-message dashboard-message" id="dashboard-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="admin-footer"><span>ISTAM · Espace d’administration</span><span>Actualités et annonces</span></footer>
+</body>
+</html>

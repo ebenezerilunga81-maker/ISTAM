@@ -53,3 +53,65 @@ if (searchForm && searchInput && searchStatus) {
 
 const year = document.querySelector('[data-current-year]');
 if (year) year.textContent = String(new Date().getFullYear());
+
+const publicationsList = document.querySelector('#publications-list');
+const publicationsStatus = document.querySelector('#news-status');
+
+function publicationDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(date);
+}
+
+function publicationCard(publication) {
+  const card = document.createElement('article');
+  card.className = 'news-card';
+
+  if (publication.imageUrl) {
+    const image = document.createElement('img');
+    image.className = 'news-card-image';
+    image.src = publication.imageUrl;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.addEventListener('error', () => image.remove(), { once: true });
+    card.append(image);
+  }
+
+  const copy = document.createElement('div');
+  copy.className = 'news-card-copy';
+  const date = document.createElement('p');
+  date.className = 'news-card-date';
+  date.textContent = publicationDate(publication.published_at);
+  const title = document.createElement('h3');
+  title.textContent = publication.title;
+  const summary = document.createElement('p');
+  summary.className = 'news-card-summary';
+  summary.textContent = publication.summary || 'Consulter cette information publiée par l’ISTAM.';
+  const link = document.createElement('a');
+  link.className = 'text-link';
+  link.href = `actualite.html?slug=${encodeURIComponent(publication.slug)}`;
+  link.textContent = 'Lire la suite →';
+  copy.append(date, title, summary, link);
+  card.append(copy);
+  return card;
+}
+
+async function loadPublications() {
+  if (!publicationsList || !publicationsStatus) return;
+  try {
+    const response = await fetch('/api/publications', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    if (!response.ok) throw new Error('publications_unavailable');
+    const data = await response.json();
+    publicationsList.replaceChildren();
+    if (!Array.isArray(data.publications) || data.publications.length === 0) {
+      publicationsStatus.textContent = 'Aucune actualité n’est publiée pour le moment.';
+      return;
+    }
+    data.publications.forEach((publication) => publicationsList.append(publicationCard(publication)));
+    publicationsStatus.textContent = '';
+  } catch {
+    publicationsStatus.textContent = 'Les actualités sont temporairement indisponibles. Réessayez un peu plus tard.';
+  }
+}
+
+loadPublications();
