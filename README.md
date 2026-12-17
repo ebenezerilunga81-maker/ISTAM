@@ -8,7 +8,7 @@ Site institutionnel et panneau de gestion des actualités de l’ISTAM.
 - **Render** : application Node qui sert le site public et l’API sur la même origine.
 - **Neon** : base PostgreSQL des administrateurs, publications, sessions et références de pièces jointes ; bucket privé Neon Object Storage pour les fichiers.
 
-Le déploiement actuel est un aperçu Render gratuit, privé par authentification HTTP afin de limiter son accès. Il ne remplace pas le site public. Render met en veille les services gratuits inactifs et les déconseille en production. Une éventuelle mise en production payante devra être autorisée séparément.
+L’aperçu Render gratuit est préparé, mais n’est pas encore déployé. Il sera protégé par authentification HTTP et ne remplacera pas le site public. Sa création attend la configuration des secrets nécessaires dans Render. Render met en veille les services gratuits inactifs et les déconseille en production. Une éventuelle mise en production payante devra être autorisée séparément.
 
 Les identifiants PostgreSQL et Object Storage sont lus par le serveur depuis l’environnement Render. Le navigateur n’accède qu’aux routes de l’API. Les brouillons et fichiers qui ne sont pas associés à une publication publiée ne sont pas accessibles au public.
 
@@ -26,3 +26,4 @@ Ne jamais ajouter `.env`, une URL de base de données, une clé de session, une 
 ## Pièces jointes
 
 Les fichiers acceptés sont JPEG, PNG, WebP et PDF, avec une limite de 10 Mo par fichier. Le serveur vérifie le type réel du fichier et le stocke dans le bucket privé. PostgreSQL ne contient que son nom, son type, sa taille, sa clé de stockage et sa publication associée.
+
