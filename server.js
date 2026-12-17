@@ -348,9 +348,10 @@ app.post('/api/admin/posts', requireSameOrigin, requireAdmin, async (req, res, n
     await client.query('BEGIN');
     const result = await client.query(`
       INSERT INTO posts (title, slug, summary, content, status, author_admin_id, published_at)
-      VALUES ($1, $2, $3, $4, $5, $6, CASE WHEN $5::text = 'published' THEN now() ELSE NULL END)
+      VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING id, title, slug, summary, content, status, created_at, updated_at, published_at
-    `, [input.title, makeSlug(input.title), input.summary, input.content, input.status, req.session.adminId]);
+    `, [input.title, makeSlug(input.title), input.summary, input.content, input.status, req.session.adminId,
+      input.status === 'published' ? new Date() : null]);
     await logAction(client, req.session.adminId, input.status === 'published' ? 'publication.created_and_published' : 'publication.created', result.rows[0].id);
     await client.query('COMMIT');
     res.status(201).json({ publication: result.rows[0] });
@@ -518,7 +519,7 @@ app.use((error, _req, res, _next) => {
   if (error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE') {
     return res.status(413).json({ error: 'La taille maximale d’un fichier est de 10 Mo.' });
   }
-  console.error('ISTAM request error:', { name: error?.name || 'Error', code: error?.code || 'UNKNOWN' });
+  console.error('ISTAM request error:', { name: error?.name || 'Error', code: error?.code || 'UNKNOWN', position: error?.position || null, routine: error?.routine || null });
   if (res.headersSent) return;
   res.status(500).json({ error: 'Une erreur est survenue. Réessayez plus tard.' });
 });
