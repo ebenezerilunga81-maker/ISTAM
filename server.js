@@ -348,7 +348,7 @@ app.post('/api/admin/posts', requireSameOrigin, requireAdmin, async (req, res, n
     await client.query('BEGIN');
     const result = await client.query(`
       INSERT INTO posts (title, slug, summary, content, status, author_admin_id, published_at)
-      VALUES ($1, $2, $3, $4, $5, $6, CASE WHEN $5 = 'published' THEN now() ELSE NULL END)
+      VALUES ($1, $2, $3, $4, $5, $6, CASE WHEN $5::text = 'published' THEN now() ELSE NULL END)
       RETURNING id, title, slug, summary, content, status, created_at, updated_at, published_at
     `, [input.title, makeSlug(input.title), input.summary, input.content, input.status, req.session.adminId]);
     await logAction(client, req.session.adminId, input.status === 'published' ? 'publication.created_and_published' : 'publication.created', result.rows[0].id);
