@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: istam-site-api
+    name: istam-preview
     runtime: node
     plan: free
     region: frankfurt
@@ -29,3 +29,4 @@ services:
         sync: false
       - key: AWS_ENDPOINT_URL_S3
         sync: false
+
