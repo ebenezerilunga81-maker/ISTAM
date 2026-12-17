@@ -367,12 +367,10 @@ app.put('/api/admin/posts/:id', requireSameOrigin, requireAdmin, async (req, res
     await client.query('BEGIN');
     const result = await client.query(`
       UPDATE posts SET title = $2, summary = $3, content = $4, status = $5, updated_at = now(),
-        published_at = CASE WHEN $5 = 'draft' THEN NULL
-                            WHEN status <> 'published' THEN now()
-                            ELSE published_at END
+        published_at = CASE WHEN $6 THEN COALESCE(published_at, now()) ELSE NULL END
       WHERE id = $1
       RETURNING id, title, slug, summary, content, status, created_at, updated_at, published_at
-    `, [req.params.id, input.title, input.summary, input.content, input.status]);
+    `, [req.params.id, input.title, input.summary, input.content, input.status, input.status === 'published']);
     if (!result.rows[0]) {
       await client.query('ROLLBACK');
       return res.status(404).json({ error: 'Publication introuvable.' });
