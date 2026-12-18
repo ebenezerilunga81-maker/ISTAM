@@ -1,6 +1,9 @@
 const authView = document.querySelector('#auth-view');
 const dashboard = document.querySelector('#dashboard');
 const loginForm = document.querySelector('#login-form');
+const resetForm = document.querySelector('#reset-form');
+const showResetFormButton = document.querySelector('#show-reset-form');
+const cancelPasswordResetButton = document.querySelector('#cancel-password-reset');
 const setupForm = document.querySelector('#setup-form');
 const unavailableView = document.querySelector('#auth-unavailable');
 const authMessage = document.querySelector('#auth-message');
@@ -53,6 +56,7 @@ function showLogin() {
   authView.hidden = false;
   editorCard.hidden = true;
   loginForm.hidden = false;
+  resetForm.hidden = true;
   setupForm.hidden = true;
   unavailableView.hidden = true;
 }
@@ -217,6 +221,42 @@ loginForm.addEventListener('submit', async (event) => {
     loginForm.reset();
     setMessage(authMessage);
     showDashboard(data.admin.email);
+  } catch (error) { setMessage(authMessage, error.message, 'error'); }
+  finally { submit.disabled = false; }
+});
+
+showResetFormButton.addEventListener('click', () => {
+  loginForm.hidden = true;
+  resetForm.hidden = false;
+  setMessage(authMessage);
+});
+
+cancelPasswordResetButton.addEventListener('click', () => {
+  resetForm.hidden = true;
+  loginForm.hidden = false;
+  setMessage(authMessage);
+});
+
+resetForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const submit = resetForm.querySelector('[type="submit"]');
+  const email = resetForm.elements.email.value;
+  submit.disabled = true;
+  setMessage(authMessage, 'Réinitialisation en cours…');
+  try {
+    const data = await api('/api/admin/password-reset', {
+      method: 'POST',
+      body: {
+        resetKey: resetForm.elements.resetKey.value,
+        email,
+        password: resetForm.elements.password.value,
+      },
+    });
+    resetForm.reset();
+    resetForm.hidden = true;
+    loginForm.hidden = false;
+    loginForm.elements.email.value = email;
+    setMessage(authMessage, data.message, 'success');
   } catch (error) { setMessage(authMessage, error.message, 'error'); }
   finally { submit.disabled = false; }
 });
