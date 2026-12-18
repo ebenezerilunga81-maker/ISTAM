@@ -35,6 +35,20 @@
           <label for="login-password">Mot de passe</label>
           <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
           <button class="admin-button admin-button-primary auth-submit" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+          <button class="admin-button admin-button-quiet" id="show-reset-form" type="button">Mot de passe oublié ?</button>
+        </form>
+        <form id="reset-form" class="admin-form" hidden>
+          <h2>Réinitialiser le mot de passe</h2>
+          <p class="form-hint">Saisissez la clé de récupération temporaire et choisissez un nouveau mot de passe.</p>
+          <label for="reset-key">Clé de récupération</label>
+          <input id="reset-key" name="resetKey" type="password" autocomplete="off" maxlength="128" required>
+          <label for="reset-email">Adresse email de l’administrateur</label>
+          <input id="reset-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+          <label for="reset-password">Nouveau mot de passe</label>
+          <input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <small class="password-hint">12 caractères minimum.</small>
+          <button class="admin-button admin-button-primary auth-submit" type="submit">Réinitialiser le mot de passe</button>
+          <button class="admin-button admin-button-quiet" id="cancel-password-reset" type="button">Retour à la connexion</button>
         </form>
         <form id="setup-form" class="admin-form" hidden>
           <h2>Créer le premier compte</h2>
