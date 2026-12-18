@@ -1,6 +1,7 @@
 const authView = document.querySelector('#auth-view');
 const dashboard = document.querySelector('#dashboard');
 const loginForm = document.querySelector('#login-form');
+const loginPasswordToggle = document.querySelector('#toggle-login-password');
 const resetForm = document.querySelector('#reset-form');
 const showResetFormButton = document.querySelector('#show-reset-form');
 const cancelPasswordResetButton = document.querySelector('#cancel-password-reset');
@@ -207,6 +208,15 @@ async function deletePublication(publication) {
     setMessage(dashboardMessage, 'Publication supprimée.', 'success');
   } catch (error) { setMessage(dashboardMessage, error.message, 'error'); }
 }
+
+loginPasswordToggle.addEventListener('click', () => {
+  const passwordInput = document.querySelector('#login-password');
+  const visible = passwordInput.type === 'password';
+  passwordInput.type = visible ? 'text' : 'password';
+  loginPasswordToggle.textContent = visible ? 'Masquer' : 'Afficher';
+  loginPasswordToggle.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+  loginPasswordToggle.setAttribute('aria-pressed', String(visible));
+});
 
 loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
