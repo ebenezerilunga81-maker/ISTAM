@@ -33,7 +33,10 @@
           <label for="login-email">Adresse email</label>
           <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required>
           <label for="login-password">Mot de passe</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <div class="password-field">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+            <button class="password-toggle" id="toggle-login-password" type="button" aria-controls="login-password" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>
+          </div>
           <button class="admin-button admin-button-primary auth-submit" type="submit">Se connecter <span aria-hidden="true">→</span></button>
           <button class="admin-button admin-button-quiet" id="show-reset-form" type="button">Mot de passe oublié ?</button>
         </form>
