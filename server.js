@@ -247,6 +247,50 @@ app.post('/api/admin/setup', authLimiter, requireSameOrigin, async (req, res, ne
   } finally { client.release(); }
 });
 
+app.post('/api/admin/password-reset', authLimiter, requireSameOrigin, async (req, res, next) => {
+  const resetKey = typeof req.body?.resetKey === 'string' ? req.body.resetKey : '';
+  const expectedKey = process.env.ADMIN_PASSWORD_RESET_KEY || '';
+  const email = normalizeEmail(req.body?.email);
+  const password = req.body?.password;
+  const invalidDetails = 'Clé de récupération, adresse ou mot de passe invalide.';
+  if (!expectedKey || !constantTimeTextMatch(resetKey, expectedKey)) {
+    return res.status(403).json({ error: invalidDetails });
+  }
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254 || !validPassword(password)) {
+    return res.status(400).json({ error: invalidDetails });
+  }
+
+  const resetKeyHash = createHash('sha256').update(resetKey).digest('hex');
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query("SELECT pg_advisory_xact_lock(hashtext('istam-admin-password-reset'))");
+    const used = await client.query(
+      "SELECT 1 FROM audit_events WHERE action = 'admin.password_reset' AND details ->> 'resetKeyHash' = $1 LIMIT 1",
+      [resetKeyHash],
+    );
+    if (used.rows[0]) {
+      await client.query('ROLLBACK');
+      return res.status(403).json({ error: 'Cette clé de récupération a déjà été utilisée.' });
+    }
+    const account = await client.query('SELECT id FROM admins WHERE email = $1 FOR UPDATE', [email]);
+    if (!account.rows[0]) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({ error: invalidDetails });
+    }
+    const adminId = account.rows[0].id;
+    const passwordHash = await hashPassword(password);
+    await client.query('UPDATE admins SET password_hash = $1 WHERE id = $2', [passwordHash, adminId]);
+    await client.query("DELETE FROM sessions WHERE sess ->> 'adminId' = $1", [adminId]);
+    await logAction(client, adminId, 'admin.password_reset', adminId, { resetKeyHash });
+    await client.query('COMMIT');
+    res.json({ message: 'Mot de passe réinitialisé. Connectez-vous avec le nouveau mot de passe.' });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally { client.release(); }
+});
+
 app.post(loginPath, authLimiter, requireSameOrigin, async (req, res, next) => {
   const email = normalizeEmail(req.body?.email);
   const password = req.body?.password;
