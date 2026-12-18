@@ -256,7 +256,7 @@ app.post('/api/admin/password-reset', authLimiter, requireSameOrigin, async (req
   if (!expectedKey || !constantTimeTextMatch(resetKey, expectedKey)) {
     return res.status(403).json({ error: invalidDetails });
   }
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254 || !validPassword(password)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !validPassword(password)) {
     return res.status(400).json({ error: invalidDetails });
   }
 
